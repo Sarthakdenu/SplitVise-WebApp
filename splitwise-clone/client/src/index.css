@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #fafafa;
+    --bg-secondary: #f4f4f8;
+    --bg-card: #ffffff;
+    --text-primary: #0f0f1a;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    --accent: #6366f1;
+  }
+
+  .dark {
+    --bg-primary: #0d0d16;
+    --bg-secondary: #151523;
+    --bg-card: #1a1a2e;
+    --text-primary: #f0f0ff;
+    --text-secondary: #9ca3af;
+    --border: #2a2a40;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.2s, color 0.2s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-[#1a1a2e] rounded-2xl border border-gray-100 dark:border-[#2a2a40];
+    box-shadow: var(--shadow);
+  }
+
+  .glass {
+    @apply backdrop-blur-sm bg-white/70 dark:bg-[#1a1a2e]/70 border border-white/20 dark:border-white/5;
+  }
+
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold px-5 py-2.5 rounded-xl
+           transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 dark:bg-[#2a2a40] hover:bg-gray-200 dark:hover:bg-[#33335a] 
+           text-gray-700 dark:text-gray-200 font-semibold px-5 py-2.5 rounded-xl
+           transition-all duration-200 active:scale-95 focus:outline-none;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-gray-100 dark:hover:bg-[#2a2a40] text-gray-600 dark:text-gray-300
+           font-medium px-4 py-2 rounded-xl transition-all duration-200;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-[#2a2a40]
+           bg-white dark:bg-[#1a1a2e] text-gray-900 dark:text-gray-100
+           placeholder:text-gray-400 dark:placeholder:text-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-400
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5;
+  }
+
+  .badge-positive {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold
+           bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400;
+  }
+
+  .badge-negative {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold
+           bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm
+           text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white
+           hover:bg-gray-100 dark:hover:bg-[#2a2a40] transition-all duration-150;
+  }
+
+  .nav-item.active {
+    @apply bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400;
+  }
+}
+
+/* Custom animations */
+.animate-in {
+  animation: animateIn 0.25s ease-out forwards;
+}
+
+@keyframes animateIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient background */
+.gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Chat bubble styles */
+.chat-bubble-sent {
+  @apply bg-primary-500 text-white rounded-2xl rounded-br-sm;
+}
+
+.chat-bubble-received {
+  @apply bg-gray-100 dark:bg-[#2a2a40] text-gray-900 dark:text-gray-100 rounded-2xl rounded-bl-sm;
+}
